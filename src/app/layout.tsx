@@ -4,10 +4,14 @@ import "./globals.css";
 import { getSiteUrl } from "@/lib/site-url";
 import { CookieBanner } from "@/components/ui/CookieBanner";
 import { PageTranslator } from "@/components/ui/PageTranslator";
+import { AccessibilityWidget } from "@/components/ui/AccessibilityWidget";
 
 const siteUrl = getSiteUrl();
 const GTM_ID = "GTM-WT3738HT";
 const GA_MEASUREMENT_ID = "G-9EBGZ876D9";
+
+// Reaplica as opções de acessibilidade salvas antes da página aparecer (evita "piscar").
+const A11Y_BOOT_SCRIPT = `(function(){try{var p=JSON.parse(localStorage.getItem('ka_a11y')||'null');if(!p)return;var r=document.documentElement;['contrast','links','spacing','still','cursor'].forEach(function(k){if(p[k]===true)r.classList.add('ka-a11y-'+k)});if(p.font>=1&&p.font<=3)r.classList.add('ka-a11y-font-'+p.font);}catch(e){}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -145,6 +149,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: A11Y_BOOT_SCRIPT }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
@@ -181,6 +186,7 @@ export default function RootLayout({
 
         {children}
 
+        <AccessibilityWidget />
         <CookieBanner />
         <PageTranslator />
 

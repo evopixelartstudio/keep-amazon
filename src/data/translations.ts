@@ -804,4 +804,19 @@ export const TRANSLATIONS: Record<string, [en: string, es: string]> = {
   ],
   "Conversar sobre o Tá na Mão": ["Talk about Tá na Mão", "Conversar sobre Tá na Mão"],
   "Muda sendo cultivada para a estante viva Tá na Mão": ["Seedling being grown for the Tá na Mão living shelf", "Plántula cultivada para el estante vivo Tá na Mão"],
+
+  // ---------- Acessibilidade (botão flutuante) ----------
+  "Acessibilidade": ["Accessibility", "Accesibilidad"],
+  "Abrir opções de acessibilidade": ["Open accessibility options", "Abrir opciones de accesibilidad"],
+  "Fechar opções de acessibilidade": ["Close accessibility options", "Cerrar opciones de accesibilidad"],
+  "Tamanho do texto": ["Text size", "Tamaño del texto"],
+  "Diminuir texto": ["Decrease text size", "Reducir texto"],
+  "Aumentar texto": ["Increase text size", "Aumentar texto"],
+  "Alto contraste": ["High contrast", "Alto contraste"],
+  "Destacar links": ["Highlight links", "Resaltar enlaces"],
+  "Espaçamento do texto": ["Text spacing", "Espaciado del texto"],
+  "Pausar animações": ["Pause animations", "Pausar animaciones"],
+  "Cursor grande": ["Large cursor", "Cursor grande"],
+  "Ajustes salvos neste navegador.": ["Settings saved in this browser.", "Ajustes guardados en este navegador."],
+  "Restaurar padrão": ["Reset to default", "Restablecer"],
 };

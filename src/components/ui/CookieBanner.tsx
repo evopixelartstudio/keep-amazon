@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 export const COOKIE_CONSENT_KEY = "ka_cookie_consent";
@@ -26,6 +26,25 @@ function applyConsent(choice: Choice) {
 
 export function CookieBanner() {
   const [visible, setVisible] = useState(false);
+  const bannerRef = useRef<HTMLDivElement>(null);
+
+  // Informa a altura do aviso (--ka-cookie-offset) para o botão de acessibilidade subir e não ficar coberto
+  useEffect(() => {
+    const root = document.documentElement;
+    const el = bannerRef.current;
+    if (!visible || !el) {
+      root.style.removeProperty("--ka-cookie-offset");
+      return;
+    }
+    const update = () => root.style.setProperty("--ka-cookie-offset", `${el.offsetHeight}px`);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      root.style.removeProperty("--ka-cookie-offset");
+    };
+  }, [visible]);
 
   useEffect(() => {
     let stored: string | null = null;
@@ -51,6 +70,7 @@ export function CookieBanner() {
 
   return (
     <div
+      ref={bannerRef}
       role="dialog"
       aria-live="polite"
       aria-label="Aviso de cookies"
